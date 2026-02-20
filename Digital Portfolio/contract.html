@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contract Management System | Project Case Study</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Specific Styles for Case Study Page */
+        .project-hero {
+            padding: 150px 10% 50px;
+            text-align: center;
+            background: radial-gradient(circle at center, #1a1a2e 0%, #0f0f16 70%);
+        }
+        .project-hero h1 { font-size: 50px; color: var(--primary); margin-bottom: 20px; }
+        .tech-badges { margin: 20px 0; }
+        .tech-badges span {
+            background: rgba(0, 210, 255, 0.1); border: 1px solid var(--primary);
+            color: var(--primary); padding: 8px 15px; border-radius: 20px;
+            margin: 0 5px; font-size: 14px; font-weight: 600;
+        }
+        
+        .project-content { padding: 50px 10%; display: grid; grid-template-columns: 2fr 1fr; gap: 50px; }
+        @media screen and (max-width: 800px) { .project-content { grid-template-columns: 1fr; } }
+        
+        .content-block { margin-bottom: 40px; }
+        .content-block h2 { color: var(--secondary); margin-bottom: 15px; font-size: 28px; }
+        .content-block p { color: #ccc; line-height: 1.8; margin-bottom: 15px; font-size: 16px; }
+        
+        /* Video/GIF Container */
+        .media-container {
+            width: 100%; border-radius: 15px; overflow: hidden; margin-bottom: 40px;
+            border: 1px solid var(--glass-border); box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            background: #000;
+        }
+        .media-container img, .media-container video { width: 100%; height: auto; display: block; }
+
+        /* Code Snippet Window */
+        .code-window {
+            background: #1e1e24; border-radius: 10px; overflow: hidden;
+            border: 1px solid var(--glass-border); margin-top: 20px;
+        }
+        .code-header {
+            background: #2b2b36; padding: 10px 15px; display: flex; align-items: center; gap: 8px;
+        }
+        .dot { width: 12px; height: 12px; border-radius: 50%; }
+        .dot.red { background: #ff5f56; } .dot.yellow { background: #ffbd2e; } .dot.green { background: #27c93f; }
+        .code-header span { color: #888; font-family: monospace; font-size: 14px; margin-left: 10px; }
+        .code-body { padding: 20px; overflow-x: auto; }
+        .code-body pre { color: #a9b7c6; font-family: 'Courier New', Courier, monospace; font-size: 14px; line-height: 1.5; }
+        .code-keyword { color: #cc7832; font-weight: bold; }
+        .code-string { color: #6a8759; }
+        
+        /* Back Button */
+        .back-btn {
+            display: inline-flex; align-items: center; gap: 10px; color: var(--light);
+            text-decoration: none; font-weight: 600; margin-bottom: 30px; transition: 0.3s;
+        }
+        .back-btn:hover { color: var(--primary); transform: translateX(-5px); }
+    </style>
+</head>
+<body>
+
+    <div class="cursor"></div>
+    <div class="cursor2"></div>
+
+    <nav class="navbar">
+        <div class="logo">Digital Portfolio</div>
+        <ul class="nav-links">
+            <li><a href="index.html#home">Home</a></li>
+            <li><a href="index.html#projects">Projects</a></li>
+        </ul>
+    </nav>
+
+    <section class="project-hero">
+        <a href="index.html#projects" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Back to Portfolio</a>
+        <h1>Contract Management System</h1>
+        <p style="font-size: 20px; color: #aaa;">National Staff Contract Management & Legacy Extraction Tool</p>
+        <div class="tech-badges">
+            <span>VBA</span>
+            <span>Regex Parsing</span>
+            <span>File System Object</span>
+            <span>Data Security</span>
+        </div>
+    </section>
+
+    <section class="project-content">
+        <div class="main-content">
+            
+            <div class="media-container tilt-card" data-tilt>
+                <img src="images/cms.png" alt="Curtain App Demo">
+            </div>
+
+            <div class="content-block">
+                <h2>The Challenge</h2>
+                <p>The HR department was managing a national workforce using manual Microsoft Word templates. This workflow created two massive problems: first, there was no automated tracking for contract expiration dates, meaning contracts often lapsed unnoticed. Second, historical employee data was scattered across unstructured, localized folder directories, making audits nearly impossible.</p>
+            </div>
+
+            <div class="content-block">
+                <h2>The Solution</h2>
+                <p>I designed a dual-system architecture. The primary module is a secure, interactive dashboard that generates standardized PDF contracts and features a <strong>"Traffic Light" conditional formatting system</strong> (Green/Yellow/Red) to automatically alert HR of expiring contracts.</p>
+                <p>To solve the historical data problem, I engineered the <strong>Legacy Data Extraction Tool</strong>. This VBA script recursively scans branch directories, opens legacy Word documents in the background, and uses Regular Expressions (Regex) to "scrape" targeted data like NRICs, Salaries, and Designations into a centralized database.</p>
+            </div>
+
+            <div class="content-block">
+                <h2>Code Spotlight: The Regex Scraper</h2>
+                <p>Unstructured Word documents are notoriously difficult to extract data from. I utilized the <code>VBScript.RegExp</code> object to hunt for specific data patterns (like a 12-digit NRIC or salary formats) amidst the messy text blobs:</p>
+                
+                <div class="code-window">
+                    <div class="code-header">
+                        <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+                        <span>Regex_Engine.vba</span>
+                    </div>
+                    <div class="code-body">
+<pre><code><span class="code-keyword">Function</span> RegexExtract(txt <span class="code-keyword">As String</span>, pattern <span class="code-keyword">As String</span>) <span class="code-keyword">As String</span>
+    <span class="code-keyword">Dim</span> regEx <span class="code-keyword">As Object</span>, matches <span class="code-keyword">As Object</span>
+    <span class="code-keyword">Set</span> regEx = CreateObject(<span class="code-string">"VBScript.RegExp"</span>)
+    
+    <span class="code-keyword">With</span> regEx
+        .Global = <span class="code-keyword">False</span>
+        .IgnoreCase = <span class="code-keyword">True</span>
+        .Multiline = <span class="code-keyword">True</span>
+        .pattern = pattern
+    <span class="code-keyword">End With</span>
+    
+    <span class="code-keyword">If</span> regEx.Test(txt) <span class="code-keyword">Then</span>
+        <span class="code-keyword">Set</span> matches = regEx.Execute(txt)
+        <span class="code-keyword">If</span> matches.Count > 0 <span class="code-keyword">Then</span> 
+            RegexExtract = matches(0).SubMatches(0) 
+        <span class="code-keyword">Else</span> 
+            RegexExtract = matches(0).Value
+        <span class="code-keyword">End If</span>
+    <span class="code-keyword">Else</span>
+        RegexExtract = <span class="code-string">""</span>
+    <span class="code-keyword">End If</span>
+<span class="code-keyword">End Function</span></code></pre>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="sidebar">
+            <div class="content-block" style="background: var(--glass); padding: 30px; border-radius: 15px; border: 1px solid var(--glass-border);">
+                <h2>Key Features</h2>
+                <ul style="list-style: none; color: #ccc; line-height: 2;">
+                    <li><i class="fa-solid fa-check" style="color: var(--green); margin-right: 10px;"></i> <strong>Recursive File Scanning:</strong> Automates deep-folder search for old documents.</li>
+                    <li><i class="fa-solid fa-check" style="color: var(--green); margin-right: 10px;"></i> <strong>Legal Compliance:</strong> Hardcoded 2-day cooling period logic for contract renewals.</li>
+                    <li><i class="fa-solid fa-check" style="color: var(--green); margin-right: 10px;"></i> <strong>P&C Security:</strong> Built a 'Very Hidden' password vault to mask salary data from standard users.</li>
+                    <li><i class="fa-solid fa-check" style="color: var(--green); margin-right: 10px;"></i> <strong>Visual Alerts:</strong> Dynamic expiry dashboard to prevent lapsed contracts.</li>
+                </ul>
+                <br>
+                <a href="https://github.com/yourusername/contract-system" target="_blank" class="btn-glitch" style="width: 100%; text-align: center; font-size: 14px; padding: 12px 0;">View Full Code on GitHub <i class="fa-brands fa-github"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <footer style="text-align: center; padding: 30px; border-top: 1px solid var(--glass-border); margin-top: 50px;">
+        <p>Designed & Developed by <span>Shahril Aiman Ismail</span></p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.7.0/vanilla-tilt.min.js"></script>
+    <script>
+        VanillaTilt.init(document.querySelectorAll(".tilt-card"), { max: 5, speed: 400, glare: true, "max-glare": 0.1 });
+    </script>
+</body>
+</html>

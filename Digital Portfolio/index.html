@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Portfolio | Shahril Aiman Ismail</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="cursor"></div>
+    <div class="cursor2"></div>
+
+    <nav class="navbar">
+        <div class="logo">Digital Portfolio</div>
+        <ul class="nav-links">
+            <li><a href="#home" data-text="Home">Home</a></li>
+            <li><a href="#about" data-text="About">About</a></li>
+            <li><a href="#projects" data-text="Projects">Projects</a></li>
+            <li><a href="#contact" data-text="Contact">Contact</a></li>
+        </ul>
+        <div class="hamburger">
+            <div class="line1"></div>
+            <div class="line2"></div>
+            <div class="line3"></div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="glitch" data-text="Hi, I'm bb">Hi, I'm Shahril Aiman Ismail</h1>
+            <div class="typewriter">
+                My Role Is <span class="txt-type" data-wait="3000" data-words='["IT Support Intern", "IT Support Intern", "IT Support Intern", "IT Support Intern"]'></span>
+            </div>
+            <p>This is my digital portfolio for my project during my internship starting on 6 October 2025 till 6 February 2026 at KAMDAR SDN BHD.</p>
+            <a href="#projects" class="btn-glitch">View My Work</a>
+        </div>
+        <div class="scroll-down">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </section>
+
+    <section id="about" class="section">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-grid">
+                <div class="about-img tilt-card">
+                    <div class="img-placeholder" style="display:flex; justify-content:center; align-items:center; height:100%; font-size:50px; color:#3a7bd5;">
+                        <img src="images/pp.jpg" alt="bb Profile Picture" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                </div>
+                <div class="about-text">
+                    <h3>About me and my jobscope</h3>
+                    <p>
+
+                        As an IT Support Intern with a background in Multimedia, I provide end-to-end hardware and software assistance across the company. I go beyond standard tech support by designing automated, user-friendly digital tools that streamline complex daily workflows for all departments.  
+                        I don't just fix systems; I re-engineer them to be user-friendly, efficient, and visually intuitive.
+                    </p>
+                    <div class="skills-bar">
+                        <div class="bar">
+                            <div class="info"><span>VBA / Excel Automation</span></div>
+                            <div class="progress-line vba"><span></span></div>
+                        </div>
+                        <div class="bar">
+                            <div class="info"><span>AppSheet / Mobile UX</span></div>
+                            <div class="progress-line appsheet"><span></span></div>
+                        </div>
+                        <div class="bar">
+                            <div class="info"><span>Multimedia Design</span></div>
+                            <div class="progress-line design"><span></span></div>
+                        </div>
+                        <div class="bar">
+                            <div class="info"><span>Python / Scripting</span></div>
+                            <div class="progress-line python"><span></span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="section">
+        <div class="container">
+            <h2 class="section-title">Featured Projects</h2>
+            <div class="project-grid">
+                
+                <div class="project-card tilt-card" data-tilt>
+                    <div class="card-content">
+                        <div class="card-icon"><i class="fa-solid fa-database"></i></div>
+                        <h3>Memo Update & System Inventory</h3>
+                        <p class="tech-stack"><span>VBA</span><span>Excel</span><span>Data Logic</span></p>
+                        <p>An automated system managing 70,000+ items. Features a dynamic input form, "Native Promo Parser" engine, and auto-splitting CSV logic for POS integration.</p>
+                        <a href="memo.html" class="read-more">View Case Study <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="project-card tilt-card" data-tilt>
+                    <div class="card-content">
+                        <div class="card-icon"><i class="fa-solid fa-file-contract"></i></div>
+                        <h3>Contract Management System</h3>
+                        <p class="tech-stack"><span>Regex</span><span>Security</span><span>Automation</span></p>
+                        <p>A secure contract generation system with "Traffic Light" expiry alerts, recursive file scraping for legacy migration, and a hidden password vault.</p>
+                        <a href="contract.html" class="read-more">View Case Study <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="project-card tilt-card" data-tilt>
+                    <div class="card-content">
+                        <div class="card-icon"><i class="fa-solid fa-mobile-screen"></i></div>
+                        <h3>Curtain Calculator Tools (Appsheet)</h3>
+                        <p class="tech-stack"><span>AppSheet</span><span>UX Design</span><span>Cloud</span></p>
+                        <p>Transformed a complex Python desktop script into a universal mobile app, allowing floor staff to calculate custom fabric quotes instantly.</p>
+                        <a href="appsheet.html" class="read-more">View Case Study <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="project-card tilt-card" data-tilt>
+                    <div class="card-content">
+                        <div class="card-icon"><i class="fa-solid fa-folder-tree"></i></div>
+                        <h3>Contract Extraction Tools</h3>
+                        <p class="tech-stack"><span>VBA</span><span>Regex</span><span>FSO</span></p>
+                        <p>A recursive folder scanner that scrapes unstructured data from thousands of legacy Word contracts into a centralized database.</p>
+                        <a href="extraction.html" class="read-more">View Case Study <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="project-card tilt-card" data-tilt>
+                    <div class="card-content">
+                        <div class="card-icon"><i class="fa-solid fa-cash-register"></i></div>
+                        <h3>POS Data Integrity (Uni Pro VS Storehub)</h3>
+                        <p class="tech-stack"><span>StoreHub</span><span>Uni Pro</span><span>Data Hygiene</span></p>
+                        <p>Acting as the critical data bridge between the legacy master database and the modern cloud POS, ensuring pricing and tag accuracy for over 70,000 retail items.</p>
+                        <a href="pos.html" class="read-more">View Daily Operations <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                    <div class="project-card tilt-card" data-tilt>
+                    <div class="card-content">
+                        <div class="card-icon"><i class="fa-solid fa-cart-shopping"></i></div>
+                        <h3>Manage E-Commerce & SEO Management</h3>
+                        <p class="tech-stack"><span>SiteGiant</span><span>Shopee / Lazada</span><span>SEO</span></p>
+                        <p>Managing digital product catalogs and optimizing search keywords (SEO) across multiple e-commerce marketplaces to drive impressions and online sales.</p>
+                        <a href="sitegiant.html" class="read-more">View Daily Operations <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <div style="text-align: center;">
+                <p style="margin-bottom: 30px; font-size: 18px;">Ready to discuss automation, design, or IT solutions?</p>
+                <a href="mailto:shahrilaimanismail@example.com" class="btn-glitch">Say Hello</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>Designed & Developed by <span>Shahril Aiman Ismail</span> | IT Support Intern</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.7.0/vanilla-tilt.min.js"></script>
+    <script>
+        VanillaTilt.init(document.querySelectorAll(".tilt-card"), {
+            max: 15,
+            speed: 400,
+            glare: true,
+            "max-glare": 0.2,
+        });
+    </script>
+</body>
+</html>

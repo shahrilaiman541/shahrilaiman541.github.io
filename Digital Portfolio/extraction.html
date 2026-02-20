@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contract Extraction Tool | Project Case Study</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .project-hero { padding: 150px 10% 50px; text-align: center; background: radial-gradient(circle at center, #1a1a2e 0%, #0f0f16 70%); }
+        .project-hero h1 { font-size: 50px; color: var(--primary); margin-bottom: 20px; }
+        .tech-badges { margin: 20px 0; }
+        .tech-badges span { background: rgba(0, 210, 255, 0.1); border: 1px solid var(--primary); color: var(--primary); padding: 8px 15px; border-radius: 20px; margin: 0 5px; font-size: 14px; font-weight: 600; }
+        .project-content { padding: 50px 10%; display: grid; grid-template-columns: 2fr 1fr; gap: 50px; }
+        @media screen and (max-width: 800px) { .project-content { grid-template-columns: 1fr; } }
+        .content-block { margin-bottom: 40px; }
+        .content-block h2 { color: var(--secondary); margin-bottom: 15px; font-size: 28px; }
+        .content-block p { color: #ccc; line-height: 1.8; margin-bottom: 15px; font-size: 16px; }
+        .media-container { width: 100%; border-radius: 15px; overflow: hidden; margin-bottom: 40px; border: 1px solid var(--glass-border); box-shadow: 0 10px 30px rgba(0,0,0,0.5); background: #000; }
+        .code-window { background: #1e1e24; border-radius: 10px; overflow: hidden; border: 1px solid var(--glass-border); margin-top: 20px; }
+        .code-header { background: #2b2b36; padding: 10px 15px; display: flex; align-items: center; gap: 8px; }
+        .dot { width: 12px; height: 12px; border-radius: 50%; } .dot.red { background: #ff5f56; } .dot.yellow { background: #ffbd2e; } .dot.green { background: #27c93f; }
+        .code-header span { color: #888; font-family: monospace; font-size: 14px; margin-left: 10px; }
+        .code-body { padding: 20px; overflow-x: auto; }
+        .code-body pre { color: #a9b7c6; font-family: 'Courier New', Courier, monospace; font-size: 14px; line-height: 1.5; }
+        .code-keyword { color: #cc7832; font-weight: bold; }
+        .code-string { color: #6a8759; }
+        .code-comment { color: #808080; font-style: italic; }
+        .back-btn { display: inline-flex; align-items: center; gap: 10px; color: var(--light); text-decoration: none; font-weight: 600; margin-bottom: 30px; transition: 0.3s; }
+        .back-btn:hover { color: var(--primary); transform: translateX(-5px); }
+    </style>
+</head>
+<body>
+
+    <div class="cursor"></div>
+    <div class="cursor2"></div>
+
+    <nav class="navbar">
+        <div class="logo">Digital Portfolio</div>
+        <ul class="nav-links">
+            <li><a href="index.html#home">Home</a></li>
+            <li><a href="index.html#projects">Projects</a></li>
+        </ul>
+    </nav>
+
+    <section class="project-hero">
+        <a href="index.html#projects" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Back to Portfolio</a>
+        <h1>Contract Extraction Tools</h1>
+        <p style="font-size: 20px; color: #aaa;">Automated Word Document Scraping & Migration Tool</p>
+        <div class="tech-badges">
+            <span>VBA</span>
+            <span>FileSystemObject</span>
+            <span>Regex Parsing</span>
+            <span>Word Object Model</span>
+        </div>
+    </section>
+
+    <section class="project-content">
+        <div class="main-content">
+            
+            <div class="media-container tilt-card" data-tilt>
+                <img src="images/extraction.png" alt="Curtain App Demo" style="width: 100%; height: auto; display: block;">
+            </div>
+
+            <div class="content-block">
+                <h2>The Challenge</h2>
+                <p>When deploying the new Contract Management System, the company faced a massive data migration hurdle. Thousands of historical staff contracts were trapped as unstructured text inside legacy Microsoft Word documents, scattered across dozens of nested regional branch folders (e.g., <code>/Johor/</code>, <code>/Penang/</code>).</p>
+                <p>Manually opening, reading, and re-typing the NRICs, salaries, and contract dates into the new database would have taken months of administrative labor and risked severe human error.</p>
+            </div>
+
+            <div class="content-block">
+                <h2>The Solution</h2>
+                <p>I engineered a standalone **VBA Migration Tool** to act as a bridge. Using the <code>FileSystemObject</code>, the tool recursively crawls through root directories, opens every <code>.doc</code> file in the background via the Word Object Model, and converts the content into readable text blobs.</p>
+                <p>Once captured, the engine uses **Regular Expressions (Regex)** and custom <code>ScrapeBetween</code> string manipulation functions to hunt down complex data patterns (like dynamically parsing dates or identifying Directors' names) and structures them into a clean 14-column database ready for the new system.</p>
+            </div>
+
+            <div class="content-block">
+                <h2>Code Spotlight: The Recursive Scanner</h2>
+                <p>Here is the algorithm I wrote to drill down into an infinite number of subfolders to ensure no legacy contract was left behind:</p>
+                
+                <div class="code-window">
+                    <div class="code-header">
+                        <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+                        <span>Recursive_Scan.vba</span>
+                    </div>
+                    <div class="code-body">
+<pre><code><span class="code-keyword">Sub</span> RecursiveScan(Folder <span class="code-keyword">As Object</span>, wApp <span class="code-keyword">As Object</span>, ws <span class="code-keyword">As Worksheet</span>)
+    <span class="code-keyword">Dim</span> SubFolder <span class="code-keyword">As Object</span>
+    <span class="code-keyword">Dim</span> File <span class="code-keyword">As Object</span>
+    
+    <span class="code-comment">' 1. Process all Word files in the current directory</span>
+    <span class="code-keyword">For Each</span> File <span class="code-keyword">In</span> Folder.Files
+        <span class="code-keyword">If</span> InStr(1, LCase(File.Name), <span class="code-string">".doc"</span>) > 0 <span class="code-keyword">And</span> Left(File.Name, 1) <> <span class="code-string">"~"</span> <span class="code-keyword">Then</span>
+            Application.StatusBar = <span class="code-string">"Processing: "</span> & File.Name
+            <span class="code-keyword">Call</span> ProcessWordDoc(wApp, ws, File.Path, nextRow)
+            nextRow = nextRow + 1
+        <span class="code-keyword">End If</span>
+    <span class="code-keyword">Next</span> File
+    
+    <span class="code-comment">' 2. Drill down recursively into Subfolders</span>
+    <span class="code-keyword">For Each</span> SubFolder <span class="code-keyword">In</span> Folder.SubFolders
+        <span class="code-keyword">Call</span> RecursiveScan(SubFolder, wApp, ws)
+    <span class="code-keyword">Next</span> SubFolder
+<span class="code-keyword">End Sub</span></code></pre>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="sidebar">
+            <div class="content-block" style="background: var(--glass); padding: 30px; border-radius: 15px; border: 1px solid var(--glass-border);">
+                <h2>Key Features</h2>
+                <ul style="list-style: none; color: #ccc; line-height: 2;">
+                    <li><i class="fa-solid fa-check" style="color: var(--green); margin-right: 10px;"></i> <strong>Recursive Crawling:</strong> Drills through nested Windows directories automatically.</li>
+                    <li><i class="fa-solid fa-check" style="color: var(--green); margin-right: 10px;"></i> <strong>Data Cleaning:</strong> Auto-formats NRICs and removes web-spaces (Char 160) during extraction.</li>
+                    <li><i class="fa-solid fa-check" style="color: var(--green); margin-right: 10px;"></i> <strong>Auto-Hyperlinking:</strong> Generates "OPEN PDF" links pointing to the original file paths.</li>
+                    <li><i class="fa-solid fa-check" style="color: var(--green); margin-right: 10px;"></i> <strong>Sync Engine:</strong> Pushes extracted output directly into the Active DB or History archives.</li>
+                </ul>
+                <br>
+                <a href="https://github.com/yourusername/contract-extraction-tool" target="_blank" class="btn-glitch" style="width: 100%; text-align: center; font-size: 14px; padding: 12px 0;">View Full Code on GitHub <i class="fa-brands fa-github"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <footer style="text-align: center; padding: 30px; border-top: 1px solid var(--glass-border); margin-top: 50px;">
+        <p>Designed & Developed by <span>Shahril Aiman Ismail</span></p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.7.0/vanilla-tilt.min.js"></script>
+    <script>
+        VanillaTilt.init(document.querySelectorAll(".tilt-card"), { max: 5, speed: 400, glare: true, "max-glare": 0.1 });
+    </script>
+</body>
+</html>
